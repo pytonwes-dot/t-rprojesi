@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bulut Nakliyat | Profesyonel Lojistik</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        body { background-color: #f4f7f6; color: #333; line-height: 1.6; scroll-behavior: smooth; overflow-x: hidden; }
+        a { text-decoration: none; color: inherit; }
+        
+        header { background-color: #1a252f; color: #fff; padding: 20px 50px; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 1000; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+        .logo { font-size: 28px; font-weight: bold; color: #f39c12; letter-spacing: 1px; }
+        .logo span { color: #fff; }
+        nav ul { display: flex; list-style: none; gap: 25px; }
+        nav ul li a { font-weight: 500; transition: color 0.3s; }
+        nav ul li a:hover { color: #f39c12; }
+        .btn-header { background-color: #f39c12; padding: 10px 20px; border-radius: 5px; font-weight: bold; color: #1a252f !important; }
+
+        .hero { 
+            height: 90vh; 
+            background: linear-gradient(rgba(26, 37, 47, 0.6), rgba(26, 37, 47, 0.8)), url('daf1.jpg') center/cover no-repeat; 
+            display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; color: white; padding: 0 20px; 
+        }
+        .hero h1 { font-size: 4.5rem; margin-bottom: 20px; text-transform: uppercase; font-weight: 900; text-shadow: 2px 2px 5px rgba(0,0,0,0.5); }
+        .hero p { font-size: 1.3rem; max-width: 800px; margin-bottom: 30px; }
+        .hero .btn { background-color: #f39c12; color: #1a252f; padding: 15px 30px; font-size: 1.2rem; font-weight: bold; border-radius: 5px; transition: 0.3s; }
+
+        .section-title { text-align: center; padding: 60px 0 30px; font-size: 2.5rem; color: #2c3e50; }
+        .section-title::after { content: ''; display: block; width: 80px; height: 4px; background-color: #f39c12; margin: 10px auto; }
+
+        .hakkimizda { padding: 50px 10%; display: flex; gap: 40px; align-items: center; background: #ecf0f1; }
+        .hakkimizda-text { flex: 1; }
+        .hakkimizda-text p { margin-bottom: 15px; text-align: justify; font-size: 1.1rem; }
+        .hakkimizda-img { flex: 1; text-align: center; }
+        .hakkimizda-img img { width: 100%; max-width: 550px; border-radius: 10px; box-shadow: 0 10px 20px rgba(0,0,0,0.2); }
+
+        .hizmetler { padding: 50px 10%; background: #fff; }
+        .hizmet-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 30px; }
+        .hizmet-card { background: #f8f9fa; border-radius: 10px; overflow: hidden; box-shadow: 0 5px 15px rgba(0,0,0,0.1); transition: 0.3s; border-bottom: 4px solid transparent; }
+        .hizmet-card:hover { transform: translateY(-10px); border-bottom: 4px solid #f39c12; }
+        .hizmet-card img { width: 100%; height: 180px; object-fit: cover; }
+        .hizmet-content { padding: 20px; }
+        .hizmet-content h3 { color: #2c3e50; margin-bottom: 10px; font-size: 18px;}
+
+        .fiyat-al-section { padding: 50px 10%; background-color: #2c3e50; color: white; }
+        .fiyat-container { display: flex; flex-wrap: wrap; gap: 40px; background: #34495e; padding: 40px; border-radius: 15px; box-shadow: 0 15px 30px rgba(0,0,0,0.4); }
+        
+        .form-kismi { flex: 1; min-width: 300px; }
+        .form-kismi label { display: block; margin-bottom: 8px; font-weight: bold; color: #f39c12; }
+        .form-kismi input, .form-kismi select { width: 100%; padding: 12px; margin-bottom: 20px; border: none; border-radius: 5px; background: #ecf0f1; font-size: 16px; outline: none; }
+        
+        .hesap-sonuc { background: #1a252f; padding: 20px; border-radius: 8px; border-left: 5px solid #f39c12; }
+        .hesap-sonuc h3 { font-size: 26px; color: #2ecc71; }
+        #uyariMesaji { color: #e74c3c; font-weight: bold; margin-top: 10px; display: none; }
+
+        .sahne-kismi { flex: 1.5; min-width: 300px; display: flex; flex-direction: column; align-items: center; justify-content: center; perspective: 1500px; overflow: visible; }
+        .cube-container { width: 100%; height: 400px; display: flex; justify-content: center; align-items: center; }
+        
+        .kamera-acisi {
+            position: relative;
+            transform-style: preserve-3d;
+            animation: dondur 15s infinite linear; 
+        }
+        @keyframes dondur {
+            0% { transform: rotateX(-15deg) rotateY(0deg); }
+            100% { transform: rotateX(-15deg) rotateY(360deg); }
+        }
+
+        .dorse-kutu {
+            position: relative;
+            width: var(--v-w);
+            height: var(--v-h);
+            transform-style: preserve-3d;
+            transition: all 0.5s ease-in-out;
+        }
+
+        .d-face {
+            position: absolute;
+            border: 2px dashed #95a5a6; 
+            background: rgba(255, 255, 255, 0.05); 
+            display: flex; align-items: center; justify-content: center;
+            color: rgba(255,255,255,0.2); font-weight: bold; font-size: 12px;
+            transition: all 0.5s ease-in-out;
+        }
+        
+        .d-bottom { background: rgba(0, 0, 0, 0.4); border: 2px solid #7f8c8d; }
+
+        .d-front  { width: var(--v-w); height: var(--v-h); transform: translateZ(calc(var(--v-d) / 2)); border-color: rgba(149, 165, 166, 0.3); }
+        .d-back   { width: var(--v-w); height: var(--v-h); transform: rotateY(180deg) translateZ(calc(var(--v-d) / 2)); }
+        .d-right  { width: var(--v-d); height: var(--v-h); transform: rotateY(90deg) translateZ(calc(var(--v-w) / 2)); }
+        .d-left   { width: var(--v-d); height: var(--v-h); transform: rotateY(-90deg) translateZ(calc(var(--v-w) / 2)); }
+        .d-top    { width: var(--v-w); height: var(--v-d); transform: rotateX(90deg) translateZ(calc(var(--v-h) / 2)); }
+        .d-bottom { width: var(--v-w); height: var(--v-d); transform: rotateX(-90deg) translateZ(calc(var(--v-h) / 2)); }
+
+        .yuk-kutu {
+            position: absolute;
+            bottom: 0; 
+            left: 0;   
+            width: var(--w);
+            height: var(--h);
+            transform-style: preserve-3d;
+            transform: translateZ(calc( (var(--v-d) / -2) + (var(--d) / 2) ));
+            transition: all 0.5s ease-in-out;
+        }
+
+        .face { 
+            position: absolute; display: flex; align-items: center; justify-content: center; 
+            font-weight: bold; color: rgba(255,255,255,0.6); font-size: 14px;
+            background: rgba(52, 152, 219, 0.9); 
+            border: 1px solid #2980b9;
+            transition: background 0.3s, border-color 0.3s;
+        }
+        
+        .yuk-kutu.kirmizi .face {
+            background: rgba(231, 76, 60, 0.9) !important;
+            border-color: #c0392b !important;
+        }
+
+        .front  { width: var(--w); height: var(--h); transform: translateZ(calc(var(--d) / 2)); }
+        .back   { width: var(--w); height: var(--h); transform: rotateY(180deg) translateZ(calc(var(--d) / 2)); }
+        .right  { width: var(--d); height: var(--h); transform: rotateY(90deg) translateZ(calc(var(--w) / 2)); }
+        .left   { width: var(--d); height: var(--h); transform: rotateY(-90deg) translateZ(calc(var(--w) / 2)); }
+        .top    { width: var(--w); height: var(--d); transform: rotateX(90deg) translateZ(calc(var(--h) / 2)); }
+        .bottom { width: var(--w); height: var(--d); transform: rotateX(-90deg) translateZ(calc(var(--h) / 2)); }
+
+        .iletisim-sayfasi { padding: 80px 10%; background: #ecf0f1; border-top: 5px solid #f39c12; }
+        .iletisim-container { background: white; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); padding: 50px; max-width: 1000px; margin: 0 auto; }
+        .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 20px; }
+        .form-grup { display: flex; flex-direction: column; }
+        .form-grup.tam-genislik { grid-column: 1 / -1; }
+        .form-grup label { font-weight: bold; margin-bottom: 8px; color: #2c3e50; }
+        .form-grup input, .form-grup select, .form-grup textarea { padding: 15px; border: 1px solid #bdc3c7; border-radius: 8px; font-size: 16px; outline: none; transition: border 0.3s; }
+        .form-grup input:focus, .form-grup textarea:focus { border-color: #f39c12; }
+        .btn-gonder { background: #2c3e50; color: white; border: none; padding: 18px; font-size: 18px; font-weight: bold; border-radius: 8px; cursor: pointer; transition: 0.3s; width: 100%; margin-top: 10px; }
+        .btn-gonder:hover { background: #f39c12; color: #1a252f; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">BULUT <span>NAKLİYAT</span></div>
+        <nav>
+            <ul>
+                <li><a href="#anasayfa">Ana Sayfa</a></li>
+                <li><a href="#hakkimizda">Hakkımızda</a></li>
+                <li><a href="#hizmetler">Hizmetlerimiz</a></li>
+                <li><a href="#fiyatal">Fiyat Hesapla</a></li>
+                <li><a href="#iletisim-sayfasi" class="btn-header">Bize Ulaşın</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section id="anasayfa" class="hero">
+        <h1>Yükünüz, Bizim Sorumluluğumuz</h1>
+        <p>13.60 dorselerden kısa transitlere kadar geniş araç filomuzla yükünüzü güvenle taşıyoruz. Hemen hacim hesaplayın ve rezervasyon yapın.</p>
+        <a href="#iletisim-sayfasi" class="btn">Taşıma Talebi Oluştur</a>
+    </section>
+
+    <section id="hakkimizda" class="hakkimizda">
+        <div class="hakkimizda-text">
+            <h2 class="section-title" style="text-align: left; padding-top: 0;">Hakkımızda</h2>
+            <p>Bulut Nakliyat, yenilikçi lojistik çözümleriyle Türkiye'nin 81 ilinde güvenli ve hızlı taşımacılık sunar. Müşteri memnuniyetini ön planda tutarak, her türlü yükünüzü en uygun araçlarla ve uzman ekibimizle taşıyoruz.</p>
+            <p>Geniş DAF ve Scania filomuz sayesinde, şeffaf fiyatlandırma ve teknolojik altyapımızla süreçlerinizi kolaylaştırıyor, zamanında teslimat garantisi veriyoruz.</p>
+        </div>
+        <div class="hakkimizda-img">
+            <img src="hak.jpg" alt="Hakkımızda Logosu">
+        </div>
+    </section>
+
+    <section id="hizmetler" class="hizmetler">
+        <h2 class="section-title">Hizmetlerimiz</h2>
+        <div class="hizmet-grid">
+            <div class="hizmet-card">
+                <img src="as2.jpg" alt="Frigo">
+                <div class="hizmet-content">
+                    <h3>Frigo (Soğuk Hava) Taşımacılığı</h3>
+                    <p>Isı kontrollü araçlarımızla gıda ve bozulabilir ürünlerinizi güvenle taşıyoruz.</p>
+                </div>
+            </div>
+            <div class="hizmet-card">
+                <img src="as.jpg" alt="Asansörlü">
+                <div class="hizmet-content">
+                    <h3>Asansörlü Taşımacılık</h3>
+                    <p>Yüksek katlı binalarda eşyalarınızın hasar görmeden taşınması için asansörlü sistemler.</p>
+                </div>
+            </div>
+            <div class="hizmet-card">
+                <img src="sc.jpg" alt="Parsiyel Taşımacılık">
+                <div class="hizmet-content">
+                    <h3>Parsiyel (Parça Yük) Taşıma</h3>
+                    <p>Aracı tam doldurmayan yükleriniz için ekonomik ve güvenli paylaşımlı araç çözümleri.</p>
+                </div>
+            </div>
+            <div class="hizmet-card">
+                <img src="kon.jpg" alt="Konteyner Taşımacılığı">
+                <div class="hizmet-content">
+                    <h3>Konteyner Taşımacılığı</h3>
+                    <p>Limanlardan fabrikanıza güvenli ve standartlara uygun konteyner nakliyesi.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="fiyatal" class="fiyat-al-section">
+        <h2 class="section-title" style="color: white; margin-top:0; padding-top:0;">Yük Analizi ve Hacim Hesaplama</h2>
+        <div class="fiyat-container">
+            
+            <div class="form-kismi">
+                <label for="aracTipi">Araç Seçimi (Kapasite Sınırlarını Belirler)</label>
+                <select id="aracTipi" onchange="hesapla()">
+                    <option value="transit">Kısa Kasa Transit (Max Boy: 3m)</option>
+                    <option value="kamyon10">10 Teker Kamyon (Max Boy: 7m)</option>
+                    <option value="tir1360" selected>13.60 Tır Dorse (Max Boy: 13.6m)</option>
+                    <option value="agirvasita">Lowbed / Ağır Vasıta (Max Boy: 15m+)</option>
+                </select>
+
+                <label for="en">Yükün Eni (cm)</label>
+                <input type="number" id="en" value="100" oninput="hesapla()">
+
+                <label for="boy">Yükün Boyu (Uzunluk - cm)</label>
+                <input type="number" id="boy" value="400" oninput="hesapla()">
+
+                <label for="yukseklik">Yükün Yüksekliği (cm)</label>
+                <input type="number" id="yukseklik" value="150" oninput="hesapla()">
+
+                <label for="mesafe">Mesafe (KM)</label>
+                <input type="number" id="mesafe" value="500" oninput="hesapla()">
+
+                <div class="hesap-sonuc">
+                    <p>Tahmini Taşıma Bedeli:</p>
+                    <h3 id="fiyatDeger">0 TL</h3>
+                    <p id="uyariMesaji">⚠ DİKKAT: Girdiğiniz ölçüler seçilen araca sığmamaktadır!</p>
+                </div>
+            </div>
+
+            <div class="sahne-kismi" id="sahneAlani">
+                <p style="text-align: center; color: #bdc3c7; margin-bottom: 20px;">Dorse (Çizgi) ve İçindeki Yük</p>
+                <div class="cube-container">
+                    <div class="kamera-acisi">
+                        
+                        <div class="dorse-kutu" id="aracKafes">
+                            <div class="d-face d-front">Kabin Yönü</div>
+                            <div class="d-face d-back">Kapı</div>
+                            <div class="d-face d-right">Sağ</div>
+                            <div class="d-face d-left">Sol</div>
+                            <div class="d-face d-top">Tavan</div>
+                            <div class="d-face d-bottom">Zemin</div>
+                            
+                            <div class="yuk-kutu" id="cargoCube">
+                                <div class="face front">Ön</div>
+                                <div class="face back">Arka</div>
+                                <div class="face right">Sağ</div>
+                                <div class="face left">Sol</div>
+                                <div class="face top">Üst</div>
+                                <div class="face bottom">Alt</div>
+                            </div>
+
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <section id="iletisim-sayfasi" class="iletisim-sayfasi">
+        <h2 class="section-title">Taşıma Talebi Oluştur / Bize Ulaşın</h2>
+        <div class="iletisim-container">
+            <form action="#" method="POST" onsubmit="event.preventDefault(); alert('Talebiniz başarıyla alınmıştır!');">
+                <div class="form-grid">
+                    <div class="form-grup">
+                        <label>Ad Soyad / Firma Adı</label>
+                        <input type="text" placeholder="Örn: Kerim Tuğra Bulut" required>
+                    </div>
+                    <div class="form-grup">
+                        <label>E-Posta Adresi</label>
+                        <input type="email" placeholder="ornek@mail.com" required>
+                    </div>
+                    <div class="form-grup">
+                        <label>Telefon Numarası</label>
+                        <input type="tel" placeholder="0555 123 45 67" required>
+                    </div>
+                    <div class="form-grup">
+                        <label>Hesaplamadan Gelen Seçili Araç</label>
+                        <input type="text" id="formSeciliArac" readonly style="background:#f8f9fa; color:#7f8c8d;">
+                    </div>
+                    <div class="form-grup">
+                        <label>Yük Nereden Alınacak?</label>
+                        <input type="text" placeholder="Örn: Ordu / Ünye" required>
+                    </div>
+                    <div class="form-grup">
+                        <label>Yük Nereye Gidecek?</label>
+                        <input type="text" placeholder="Örn: İstanbul / Silivri" required>
+                    </div>
+                    <div class="form-grup tam-genislik">
+                        <label>Yükün Cinsi ve Ekstra İstekler (Asansör, Frigo vb.)</label>
+                        <textarea rows="4" placeholder="Yükünüz hakkında detaylı bilgi verin..."></textarea>
+                    </div>
+                </div>
+                <button type="submit" class="btn-gonder">Talebi Gönder</button>
+            </form>
+        </div>
+    </section>
+
+    <script>
+        const aracLimitleri = {
+            transit: { en: 170, boy: 300, yukseklik: 170, ad: "Kısa Kasa Transit" },
+            kamyon10: { en: 245, boy: 700, yukseklik: 260, ad: "10 Teker Kamyon" },
+            tir1360: { en: 245, boy: 1360, yukseklik: 280, ad: "13.60 Tır Dorse" },
+            agirvasita: { en: 300, boy: 1800, yukseklik: 350, ad: "Lowbed / Ağır Vasıta" }
+        };
+
+        function hesapla() {
+            let en = parseFloat(document.getElementById('en').value) || 0;
+            let boy = parseFloat(document.getElementById('boy').value) || 0;
+            let yukseklik = parseFloat(document.getElementById('yukseklik').value) || 0;
+            let mesafe = parseFloat(document.getElementById('mesafe').value) || 0;
+            let seciliAracKey = document.getElementById('aracTipi').value;
+            
+            let limit = aracLimitleri[seciliAracKey];
+            document.getElementById('formSeciliArac').value = limit.ad;
+
+            let asildiMi = (en > limit.en || boy > limit.boy || yukseklik > limit.yukseklik);
+            let uyari = document.getElementById('uyariMesaji');
+            let yukKutu = document.getElementById('cargoCube');
+
+            if(asildiMi) {
+                uyari.style.display = 'block';
+                yukKutu.classList.add('kirmizi');
+            } else {
+                uyari.style.display = 'none';
+                yukKutu.classList.remove('kirmizi');
+            }
+
+            let sahne = document.getElementById('sahneAlani');
+            
+            let scale = 350 / limit.boy; 
+
+            sahne.style.setProperty('--v-w', (limit.en * scale) + 'px');
+            sahne.style.setProperty('--v-d', (limit.boy * scale) + 'px'); 
+            sahne.style.setProperty('--v-h', (limit.yukseklik * scale) + 'px');
+
+            sahne.style.setProperty('--w', (en * scale) + 'px');
+            sahne.style.setProperty('--d', (boy * scale) + 'px'); 
+            sahne.style.setProperty('--h', (yukseklik * scale) + 'px');
+
+            let aracTabanFiyat = 0; let kmBasiUcret = 0;
+            if(seciliAracKey === 'transit') { aracTabanFiyat = 1500; kmBasiUcret = 15; }
+            else if(seciliAracKey === 'kamyon10') { aracTabanFiyat = 5000; kmBasiUcret = 35; }
+            else if(seciliAracKey === 'tir1360') { aracTabanFiyat = 12000; kmBasiUcret = 60; }
+            else { aracTabanFiyat = 25000; kmBasiUcret = 100; }
+
+            let hacimM3 = (en * boy * yukseklik) / 1000000;
+            let toplamFiyat = aracTabanFiyat + (mesafe * kmBasiUcret) + (hacimM3 * 50);
+            if(en <= 0 || boy <= 0 || yukseklik <= 0 || mesafe <= 0) toplamFiyat = 0;
+
+            let formatliFiyat = new Intl.NumberFormat('tr-TR', { style: 'currency', currency: 'TRY' }).format(toplamFiyat);
+            document.getElementById('fiyatDeger').innerText = formatliFiyat;
+        }
+
+        window.onload = hesapla;
+    </script>
+</body>
+</html>
